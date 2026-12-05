@@ -1,7 +1,7 @@
 import sqlite3
 # Connect to SQLite database
 
-conn = sqlite3.connect(r'C:/Users/Terri/Documents/github_projects/horse_show_trackR/db/morha_2026.db')
+conn = sqlite3.connect(r'C:/Users/Terri/Documents/github_projects/horse_show_trackR/db/morha_2026_final.db')
 cursor = conn.cursor()
 
 # --------------------- Create Tables --------------------- #

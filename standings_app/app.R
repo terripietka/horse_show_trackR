@@ -8,10 +8,10 @@ library(stringr)
 library(openxlsx)
 
 # ------------------- Load Data ------------------- #
-division_data <- readRDS("data/division_standings.rds")
-results_data  <- readRDS("data/class_standings.rds")
-cow_data      <- readRDS("data/top_cow_horse.rds")
-perf_data     <- readRDS("data/top_performance_horse.rds")
+division_data <- readRDS("data/morha_division_standings.rds")
+results_data  <- readRDS("data/morha_class_standings.rds")
+cow_data      <- readRDS("data/morha_top_cow_horse.rds")
+perf_data     <- readRDS("data/morha_top_performance_horse.rds")
 
 # ------------------- Standard MoRHA Show Order ------------------- #
 show_order <- c("March", "May", "August", "November")
@@ -30,7 +30,8 @@ ui <- fluidPage(
         "Junior Horse", "Senior Horse",
         "Ama", "Nov Ama",
         "Yth", "Nov Yth",
-        "Novice W/T"
+        "Novice W/T 12U",
+        "Novice W/T 13+"
       )),
       
       br(), br(),
@@ -205,21 +206,51 @@ server <- function(input, output, session) {
       )
     
     judge_cols <- grep("^\\d+ –", names(class_out), value = TRUE)
-    judge_cols <- judge_cols[order(as.numeric(sub(" –.*", "", judge_cols)))]
+    
+    # Sort chronologically, then alphabetically by judge
+    judge_cols <- judge_cols[
+      order(
+        as.numeric(sub(" –.*", "", judge_cols)),
+        judge_cols
+      )
+    ]
     
     class_out <- class_out %>%
-      mutate(`Total Points` = rowSums(across(all_of(judge_cols)))) %>%
-      arrange(
-        EligibleSort,              # ✓ first, then ✗
-        desc(`Total Points`),      # higher total points first
-        desc(Shows)                # tie-breaker: more shows if points equal
+      mutate(
+        `Total Points` = rowSums(across(all_of(judge_cols)))
       ) %>%
-      select(-EligibleSort) %>%
-      rename(
+      arrange(
+        EligibleSort,
+        desc(`Total Points`),
+        desc(Shows)
+      ) %>%
+      select(
         Horse = horse_name,
         Exhibitor = exhibitor_name,
-        Owner = owner_name
+        Owner = owner_name,
+        Eligible,
+        Shows,
+        all_of(judge_cols),
+        `Total Points`
       )
+    
+    
+    # judge_cols <- grep("^\\d+ –", names(class_out), value = TRUE)
+    # judge_cols <- judge_cols[order(as.numeric(sub(" –.*", "", judge_cols)))]
+    # 
+    # class_out <- class_out %>%
+    #   mutate(`Total Points` = rowSums(across(all_of(judge_cols)))) %>%
+    #   arrange(
+    #     EligibleSort,              # ✓ first, then ✗
+    #     desc(`Total Points`),      # higher total points first
+    #     desc(Shows)                # tie-breaker: more shows if points equal
+    #   ) %>%
+    #   select(-EligibleSort) %>%
+    #   rename(
+    #     Horse = horse_name,
+    #     Exhibitor = exhibitor_name,
+    #     Owner = owner_name
+    #   )
     
     output_id <- paste0("class_", gsub("[^a-zA-Z0-9]", "_", cls))
     

@@ -5,15 +5,15 @@ import sqlite3
 from pathlib import Path
 
 # ---------------------- Configurable Settings ---------------------- #
-db_path = Path("C:/Users/Terri/Documents/github_projects/horse_show_trackR/db/morha_2026.db")
-csv_file = Path("C:/Users/Terri/Documents/github_projects/horse_show_trackR/data/may_generic_results_pete mcalister.csv")
+db_path = Path("C:/Users/Terri/Documents/github_projects/horse_show_trackR/db/morha_2026_final.db")
+csv_file = Path("C:/Users/Terri/Documents/github_projects/horse_show_trackR/data/november_generic_results_britt register.csv")
 
-show_name = "May"
-show_date = "2026-05-15"
-show_location = "Carthage, MO"
-judge_name = "Northcutt"
-show_index = 2
-judge_index = 1
+show_name = "November"
+show_date = "2026-11-13"
+show_location = "LSL, MO"
+judge_name = "Register"
+show_index = 4
+judge_index = 4
 judge_id = show_index * 10 + judge_index
 
 # ID generation trackers
